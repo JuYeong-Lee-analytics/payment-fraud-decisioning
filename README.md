@@ -2,7 +2,9 @@
 
 Card fraud detection on the IEEE-CIS dataset, taken past the model score to the decision: approve, step-up (extra authentication) or decline, chosen by expected cost. Features are built point-in-time in dbt + PostgreSQL, and every evaluation respects the delay before chargeback labels arrive.
 
-**Headline result (test, evaluated once):** with the same calibrated LightGBM score, choosing each decision by expected cost cut losses by **55.5%** against approving everything. A fixed alert-rate policy cut them by 43.1%. That gap is about $76k over 37 days. Model tuning, by comparison, barely moved cost.
+**Headline result (test, evaluated once, under assumed costs):** with the same calibrated LightGBM score, choosing each decision by expected cost cut losses by **55.5%** against approving everything, versus 43.1% for a fixed alert-rate policy. Most of that gap comes from letting cost decide how many transactions get step-up (12% intervened vs a fixed 5%), not from a smarter ranking. Against cost-tuned thresholds the per-transaction policy adds 3.2 points. Model tuning, by comparison, barely moved cost.
+
+Costs are modelled from the **merchant's** side: an approved fraud costs the amount plus a chargeback fee, a false decline costs lost margin plus churn. An issuer would count these differently.
 
 ![Cost saving by decision policy on the test period](reports/figures/policy_costs.png)
 
@@ -21,6 +23,8 @@ The model is trained only on data a real system would have on day 146. Chargebac
 | ROC-AUC | 0.903 |
 | Fraud caught at 1% false-positive rate | 50.7% of cases, 41.3% of fraud amount |
 | Mean predicted probability vs actual fraud rate | 3.20% vs 3.42% |
+
+These numbers are lower than the Kaggle leaderboard (ROC-AUC around 0.94–0.96) on purpose. Top solutions built user aggregates over train and test together, which a live system cannot do. Here features only see the past, and the model trains without the last 14 days of labels.
 
 | Decision policy (same score) | Cost | Saving vs approve-all | Step-up | Decline |
 | --- | --- | --- | --- | --- |
@@ -45,16 +49,18 @@ It then takes the cheapest action. There is nothing to grid-search, and the amou
 | --- | --- | --- |
 | Logistic regression, raw columns | 0.450 (0.434–0.467) | baseline |
 | LightGBM, raw columns | 0.558 (0.541–0.572) | reference model |
-| + velocity / device-sharing features | 0.552 | no gain, kept for interpretability |
+| + velocity / device-sharing features | 0.552 | no gain, kept for interpretability (see below) |
 | LightGBM tuned (Optuna, 30 trials) | **0.598** (0.587–0.613) | +0.040, significant (paired bootstrap) |
 | Tuned, pseudo-user features removed | −0.002 | not significant |
+
+The velocity features likely added nothing because the dataset already contains them in another form: per the data description, the 339 V columns are Vesta's own engineered features, "including ranking, counting, and other entity relations".
 
 ---
 
 ## Findings
 
 **1. The decision policy was worth more than the model tuning.**
-On validation, tuning raised PR-AUC by 0.040 but changed cost by only 0.3 points (40.8% → 41.1% saving). On test, switching the same score from a fixed alert rate to the expected-cost policy moved cost by 12 points. The largest single step on validation was adding a step-up band to a cost-tuned decline threshold (42.0% → 54.8%). Ambiguous transactions get extra authentication instead of a decline, so far fewer good customers are lost.
+On validation, tuning raised PR-AUC by 0.040 but changed cost by only 0.3 points (40.8% → 41.1% saving). On test, switching the same score from a fixed alert rate to the expected-cost policy moved cost by 12 points, mostly because the cost-based policies choose a larger step-up band than the fixed 5%. The largest single step on validation was adding a step-up band to a cost-tuned decline threshold (42.0% → 54.8%). Ambiguous transactions get extra authentication instead of a decline, so far fewer good customers are lost.
 
 **2. Most of the tuning gain was the model recognising users it had already seen.**
 Splitting validation by whether the pseudo-user appeared in training: for new users the gain was only +0.009. For users with fraud history it was 0.828 → 0.903. Removing the explicit pseudo-user features changed nothing (−0.002), because a deep tree ensemble rebuilds the user from the raw `card1`, `addr1` and `D1` columns. The honest number is therefore the new-user one, about 0.55–0.58, and that is what I report next to the headline.
@@ -118,7 +124,8 @@ The tuned model's scores were extreme (68% of transactions below 1e-7) because i
 ## Limitations
 
 - **Cost figures depend on assumptions.** The dollar savings are under the assumptions in `configs/base.yaml`. The sensitivity table shows that the ranking of policies holds, not that the dollar amounts are real.
-- **Step-up rate is high.** About 10% of transactions are stepped up, which is more than most merchants would accept. A production policy would cap the step-up rate as a constraint.
+- **Step-up rate is high.** About 10% of transactions are stepped up, which is more than most merchants would accept. A production policy would cap the step-up rate as a constraint, and the gain over the fixed alert rate would shrink with it.
+- **Merchant view, US-style step-up.** The data is US e-commerce, where step-up is optional. Under PSD2 in the EU, strong authentication is the default, so the same score would instead decide when to claim a transaction-risk-analysis (TRA) exemption and skip the challenge. Who bears a fraud loss also changes when 3-D Secure shifts liability to the issuer, which this cost model ignores.
 - **No rule layer.** Production fraud systems combine rules and models. Most features here (about 400 V, C, D and M columns) are anonymised. Only amount, email domain, device and the engineered velocity features could support readable rules. Rules are valuable mainly because they can be explained, and that would have been weak here, so I left them out to focus on the decision layer.
 - **The pseudo-user ID is an approximation.** It can split one person or merge two. The seen/new split is reported so that this does not inflate results.
 - **Label propagation.** In this dataset, once a user commits fraud, their later transactions are also labelled fraud. User-level signals are therefore stronger than they would be with per-transaction labels.
