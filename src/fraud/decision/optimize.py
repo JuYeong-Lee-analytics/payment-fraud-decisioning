@@ -1,4 +1,4 @@
-"""exp-09 (Step 10): which decision policy on the calibrated exp-05 score costs least?
+"""exp-09: which decision policy on the calibrated exp-05 score costs least?
 
 Policies: approve all, placeholder bands (top 1% decline, next 4% stepup), one threshold
 (decline only), two thresholds (grid search), and per-transaction expected-cost decision

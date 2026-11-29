@@ -1,4 +1,4 @@
-"""Step 2 EDA queries on raw tables. Each function returns a small polars DataFrame."""
+"""EDA queries on raw tables. Each function returns a small polars DataFrame."""
 
 import polars as pl
 
@@ -74,7 +74,7 @@ def null_groups(prefix: str = "v", table: str = "train_transaction") -> pl.DataF
     )
 
 
-# shortcut: community pseudo user id (card1 + addr1 + card start day), approximate; Step 5 moves it to dbt
+# shortcut: community pseudo user id (card1 + addr1 + card start day), approximate; the dbt model int_pseudo_uid is the pipeline version
 UID_CTE = f"""
     with tx as (
         select transactionid, transactiondt, isfraud,

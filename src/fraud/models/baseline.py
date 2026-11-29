@@ -1,4 +1,4 @@
-"""Step 5 baselines on raw columns only: exp-01 logistic regression, exp-02 LightGBM.
+"""Baselines on raw columns only: exp-01 logistic regression, exp-02 LightGBM.
 
 Train on `train`, early-stop / evaluate on `valid`.
 Run: uv run python -m fraud.models.baseline

@@ -1,6 +1,6 @@
 """exp-06: calibrate the tuned model's scores (Platt vs isotonic) and draw a reliability curve.
 
-Why: class weight sqrt(28) inflates scores (Brier 0.0247 -> 0.0261), and Step 10 sets cost
+Why: class weight sqrt(28) inflates scores (Brier 0.0247 -> 0.0261), and the decision step sets cost
 thresholds on probabilities, so the score must mean P(fraud).
 No retraining: uses experiments/scores/<model_exp>.parquet (valid scores).
 Fit on early valid (days up to calibration.fit_end_day), evaluate on late valid, so isotonic

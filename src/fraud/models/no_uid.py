@@ -1,6 +1,6 @@
 """exp-04: the tuned model (exp-05 params) WITHOUT pseudo-user-id features.
 
-Question (Step 7): do uid features overstate performance? exp-05's gain over exp-02 came mostly
+Question: do uid features overstate performance? exp-05's gain over exp-02 came mostly
 from users already seen in train (worklog 7-3). If that gain disappears without uid features,
 the features are the cause; if it stays, it is model capacity (memorizing users via V/C/D columns).
 Dropped: uid_* velocity features and device_n_users_before (counts distinct uids per device).

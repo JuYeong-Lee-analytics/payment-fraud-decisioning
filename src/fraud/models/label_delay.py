@@ -1,4 +1,4 @@
-"""exp-07 (Step 8): how much performance is lost when labels arrive late?
+"""exp-07: how much performance is lost when labels arrive late?
 
 Chargebacks confirm fraud weeks after the payment, so at training time the most recent weeks
 have no labels yet. We keep valid fixed (days 106-145) and end train `gap` days before it:

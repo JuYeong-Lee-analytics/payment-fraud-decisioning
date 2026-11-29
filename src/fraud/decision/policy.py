@@ -7,7 +7,7 @@ from fraud.decision.cost import DECISIONS, tx_cost
 
 def rank_bands(score, decline_rate: float, stepup_rate: float) -> np.ndarray:
     """Top `decline_rate` of scores -> decline, next `stepup_rate` -> stepup, rest approve.
-    Placeholder policy (fixed alert rate) so experiments compare ranking quality; Step 10 replaces it."""
+    Placeholder policy (fixed alert rate) so experiments compare ranking quality; exp-09 adds cost-based policies."""
     score = np.asarray(score)
     t_decline = np.quantile(score, 1 - decline_rate)
     t_stepup = np.quantile(score, 1 - decline_rate - stepup_rate)
