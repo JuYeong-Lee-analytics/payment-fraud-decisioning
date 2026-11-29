@@ -1,0 +1,68 @@
+{
+  "exp_id": "exp-01",
+  "date": "2026-11-23",
+  "description": "logistic regression, raw columns (median impute, scale, one-hot)",
+  "split": "valid",
+  "metrics": {
+    "n": 116215,
+    "fraud_rate": 0.039306457858279915,
+    "pr_auc": 0.4496994253796958,
+    "recall_at_fpr": 0.3719352014010508,
+    "amount_recall_at_fpr": 0.22432810986509008,
+    "brier": 0.027511453765325163,
+    "roc_auc": 0.8575462863101628
+  },
+  "cost": {
+    "total_cost": 628229.98706,
+    "cost_per_tx": 5.405756460525749,
+    "approve_all_cost": 866771.37,
+    "cost_saving_vs_approve_all": 0.27520680908046147,
+    "alert_rate": 0.0500021511853031,
+    "stepup_rate": 0.03999483715527256,
+    "decline_rate": 0.010007314030030547
+  },
+  "by_history": {
+    "1-4": {
+      "n": 41334,
+      "fraud_rate": 0.03851550781439009,
+      "pr_auc": 0.42667461551774877,
+      "recall_at_fpr": 0.35113065326633164,
+      "amount_recall_at_fpr": 0.19844475143346224,
+      "brier": 0.027568931771507207,
+      "roc_auc": 0.8676643369835944
+    },
+    "5+": {
+      "n": 39207,
+      "fraud_rate": 0.04453286402938251,
+      "pr_auc": 0.451811459761426,
+      "recall_at_fpr": 0.3470790378006873,
+      "amount_recall_at_fpr": 0.2136698734013206,
+      "brier": 0.031633768185290845,
+      "roc_auc": 0.8561824190246822
+    },
+    "0": {
+      "n": 35674,
+      "fraud_rate": 0.03447889219039076,
+      "pr_auc": 0.47691794492403244,
+      "recall_at_fpr": 0.42032520325203254,
+      "amount_recall_at_fpr": 0.2541635055051224,
+      "brier": 0.022914285593235592,
+      "roc_auc": 0.8480547664029654
+    }
+  },
+  "pr_auc_ci95": {
+    "low": 0.4340601939754348,
+    "high": 0.4667599264356373
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  }
+}

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: IEEE-CIS train CSVs loaded as-is by src/fraud/data/load_raw.py (column names lowercased).
+    tables:
+      - name: train_transaction
+        columns:
+          - name: transactionid
+            data_tests: [unique, not_null]
+      - name: train_identity
+        columns:
+          - name: transactionid
+            data_tests: [unique, not_null]

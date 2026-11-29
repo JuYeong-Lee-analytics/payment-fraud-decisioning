@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_pseudo_uid
+    description: Approximate user id = card1 + addr1 + (day - d1). Community convention, not official.
+    columns:
+      - name: transactionid
+        data_tests: [unique, not_null]
+      - name: uid
+        data_tests: [not_null]

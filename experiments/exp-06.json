@@ -1,0 +1,47 @@
+{
+  "exp_id": "exp-06",
+  "date": "2026-11-23",
+  "description": "calibration of exp-05 scores: fit on valid days <= 125, evaluate on later valid days",
+  "split": "valid (late)",
+  "n_fit": 62493,
+  "results": {
+    "raw": {
+      "n": 53722,
+      "fraud_rate": 0.035404489780722984,
+      "pr_auc": 0.5351741427715165,
+      "recall_at_fpr": 0.4647739221871714,
+      "amount_recall_at_fpr": 0.37978702971733347,
+      "brier": 0.02626173369221975,
+      "roc_auc": 0.8903884005988536,
+      "log_loss": 0.2925701027468711,
+      "mean_prob": 0.012699369091307443
+    },
+    "platt": {
+      "n": 53722,
+      "fraud_rate": 0.035404489780722984,
+      "pr_auc": 0.5351741427715165,
+      "recall_at_fpr": 0.4647739221871714,
+      "amount_recall_at_fpr": 0.37978702971733347,
+      "brier": 0.02261575727947826,
+      "roc_auc": 0.8903884005988536,
+      "log_loss": 0.09537569207298911,
+      "mean_prob": 0.033596924544727964
+    },
+    "isotonic": {
+      "n": 53722,
+      "fraud_rate": 0.035404489780722984,
+      "pr_auc": 0.5210980072725678,
+      "recall_at_fpr": 0.4216614090431125,
+      "amount_recall_at_fpr": 0.3317713577226442,
+      "brier": 0.022373783619421557,
+      "roc_auc": 0.890413075512948,
+      "log_loss": 0.09844360248705711,
+      "mean_prob": 0.033528429757491256
+    }
+  },
+  "config": {
+    "model_exp": "exp-05",
+    "fit_end_day": 125,
+    "n_bins": 20
+  }
+}

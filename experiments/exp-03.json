@@ -1,0 +1,64 @@
+{
+  "exp_id": "exp-03",
+  "date": "2026-11-20",
+  "description": "LightGBM, dbt features (raw + V reduced + identity + velocity + device)",
+  "split": "valid",
+  "metrics": {
+    "n": 116215,
+    "fraud_rate": 0.039306457858279915,
+    "pr_auc": 0.5486007284097584,
+    "recall_at_fpr": 0.4404553415061296,
+    "amount_recall_at_fpr": 0.34863988904366977,
+    "brier": 0.024996695872153942,
+    "roc_auc": 0.9043401861308025
+  },
+  "cost": {
+    "total_cost": 534717.53795,
+    "cost_per_tx": 4.601106035795723,
+    "approve_all_cost": 866771.3700000001,
+    "cost_saving_vs_approve_all": 0.38309275495566963,
+    "alert_rate": 0.0500021511853031,
+    "stepup_rate": 0.03999483715527256,
+    "decline_rate": 0.010007314030030547
+  },
+  "by_history": {
+    "0": {
+      "n": 35674,
+      "fraud_rate": 0.03447889219039076,
+      "pr_auc": 0.5669792434034374,
+      "recall_at_fpr": 0.4886178861788618,
+      "amount_recall_at_fpr": 0.33244496678673957,
+      "brier": 0.020753610493353877,
+      "roc_auc": 0.8886202347536192
+    },
+    "5+": {
+      "n": 39207,
+      "fraud_rate": 0.04453286402938251,
+      "pr_auc": 0.5597273878748279,
+      "recall_at_fpr": 0.42325315005727376,
+      "amount_recall_at_fpr": 0.35604041828684385,
+      "brier": 0.02857349643884802,
+      "roc_auc": 0.9196422775295319
+    },
+    "1-4": {
+      "n": 41334,
+      "fraud_rate": 0.03851550781439009,
+      "pr_auc": 0.5239231775286931,
+      "recall_at_fpr": 0.4221105527638191,
+      "amount_recall_at_fpr": 0.34786222255027144,
+      "brier": 0.025266019140769088,
+      "roc_auc": 0.9008315791376996
+    }
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  }
+}

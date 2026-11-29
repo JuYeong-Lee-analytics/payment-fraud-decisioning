@@ -1,0 +1,66 @@
+# All tunable values live here; code must not hard-code them.
+seed: 42
+
+split:            # day index = floor(TransactionDT / 86400); decided in Step 3
+  train_end_day: 91    # days 1-91 (13 weeks), ~55% of rows
+  gap_days: 14         # days 92-105: label-delay gap between train and valid
+  valid_end_day: 145   # days 106-145
+  # test = days 146-182
+
+cost:             # ASSUMPTIONS, varied in sensitivity analysis (Step 10)
+  # All values below are ASSUMPTIONS (no ground truth in the data); Step 10 varies each one.
+  chargeback_fee: 20            # USD per approved fraud, on top of the amount (assumed; often quoted $15-100)
+  margin_rate: 0.10             # lost margin share when a legit tx is declined (assumed)
+  churn_cost: 10                # USD customer-friction / churn cost of a false decline (assumed)
+  stepup_friction_cost: 1       # USD per step-up (SMS/3DS cost + friction) (assumed)
+  stepup_fraud_stop_rate: 0.7   # share of fraud stopped by step-up (assumed)
+  stepup_legit_abandon_rate: 0.1  # share of legit customers who abandon at step-up (assumed)
+
+eval:
+  fpr_target: 0.01
+  history_buckets: [0, 1, 5]    # 0, 1-4, 5+ prior transactions
+  bootstrap_n: 200              # resamples for PR-AUC 95% intervals
+
+decision:         # placeholder bands until Step 10 optimizes thresholds by cost
+  placeholder_decline_rate: 0.01   # top 1% of scores -> decline
+  placeholder_stepup_rate: 0.04    # next 4% -> step-up
+
+model:
+  lgbm_early_stopping_rounds: 100
+
+tuning:           # Step 7, exp-05 (short Optuna search on valid PR-AUC)
+  n_trials: 30
+  learning_rate: 0.1   # kept fixed so each trial stays ~1 min
+
+calibration:      # Step 7, exp-06
+  model_exp: exp-05    # scores file to calibrate (experiments/scores/<id>.parquet)
+  fit_end_day: 125     # fit on valid days 106-125, evaluate on 126-145
+  n_bins: 20           # reliability curve bins (equal-count)
+
+label_delay:      # Step 8, exp-07: valid (days 106-145) fixed, train ends `gap` days before it
+  gap_days: [0, 14, 28]   # 0 = labels known instantly (unrealistic upper bound)
+  week_days: 7            # valid PR-AUC per week, to see where staleness hurts
+
+features:
+  v_corr_threshold: 0.75   # within a V missingness group, drop a column if |corr| >= this with a kept one
+
+sequence:         # Step 14
+  max_len: 20
+
+policy:           # Step 10, exp-09: calibrated exp-05 scores -> approve / stepup / decline
+  # Platt and thresholds are fit on early valid (calibration.fit_end_day), evaluated on late valid
+  grid_alert_rate_min: 0.001   # threshold candidates = score quantiles giving these alert rates
+  grid_alert_rate_max: 0.30
+  grid_n: 60                   # log-spaced candidates
+  sensitivity:                 # each cost assumption swapped to a low / high value, one at a time
+    chargeback_fee: [10, 50]
+    margin_rate: [0.05, 0.20]
+    churn_cost: [5, 30]
+    stepup_friction_cost: [0.5, 3]
+    stepup_fraud_stop_rate: [0.5, 0.9]
+    stepup_legit_abandon_rate: [0.05, 0.20]
+
+final:            # Step 16: the one test evaluation (days valid_end_day+1 ..)
+  # At test start, labels are known up to (test start - 1 - split.gap_days) = day 131.
+  # The last calib_days of those (118-131) fit Platt + thresholds; the model trains on 1-117.
+  calib_days: 14

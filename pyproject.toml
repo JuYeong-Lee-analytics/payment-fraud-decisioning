@@ -1,0 +1,45 @@
+[project]
+name = "payment-fraud-decisioning"
+version = "0.1.0"
+description = "Payment fraud detection & cost-based decisioning (IEEE-CIS): point-in-time dbt features, LightGBM + rules, label delay and drift evaluation"
+readme = "README.md"
+authors = [
+    { name = "JuYeong Lee", email = "ljy1998m@gmail.com" }
+]
+requires-python = "==3.11.*"
+dependencies = [
+    "polars",
+    "pyarrow",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "lightgbm",
+    "shap",
+    "optuna",
+    "matplotlib",
+    "pyyaml",
+    "kaggle",
+    "dbt-postgres",
+    "psycopg[binary]",
+    "adbc-driver-postgresql",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "ipykernel",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fraud"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

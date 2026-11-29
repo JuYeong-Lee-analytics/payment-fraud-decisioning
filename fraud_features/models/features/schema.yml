@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_velocity
+    description: >
+      Per-transaction velocity features from EARLIER transactions only:
+      count / amount sum in the last 1h, 24h, 7d per card1 and per pseudo user,
+      seconds since previous transaction, prior tx count, amount vs the user's past mean.
+    columns:
+      - name: transactionid
+        data_tests: [unique, not_null]
+      - name: uid_n_prior
+        data_tests: [not_null]
+
+  - name: fct_entity_sharing
+    description: Number of different pseudo users that used the same device before this transaction.
+    columns:
+      - name: transactionid
+        data_tests: [unique, not_null]
+
+  - name: fct_features
+    description: >
+      Final model input, one row per transaction: raw columns (V reduced by src/fraud/data/select_v.py),
+      identity, has_identity, velocity and device-sharing features. Read by Python for training.
+    columns:
+      - name: transactionid
+        data_tests: [unique, not_null]

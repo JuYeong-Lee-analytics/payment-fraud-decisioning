@@ -1,0 +1,11 @@
+/data/
+.env
+__pycache__/
+.venv/
+fraud_features/target/
+fraud_features/logs/
+.ipynb_checkpoints/
+/logs/
+/experiments/scores/
+/study/
+/CLAUDE.md

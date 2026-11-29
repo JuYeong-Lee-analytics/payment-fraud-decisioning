@@ -1,0 +1,82 @@
+{
+  "exp_id": "exp-04",
+  "date": "2026-11-23",
+  "description": "exp-05 params without pseudo-user-id features",
+  "split": "valid",
+  "metrics": {
+    "n": 116215,
+    "fraud_rate": 0.039306457858279915,
+    "pr_auc": 0.596641616135035,
+    "recall_at_fpr": 0.5159807355516638,
+    "amount_recall_at_fpr": 0.3936007631665241,
+    "brier": 0.026278310220421538,
+    "roc_auc": 0.9032660866309041
+  },
+  "cost": {
+    "total_cost": 507996.53515000007,
+    "cost_per_tx": 4.371178721765694,
+    "approve_all_cost": 866771.37,
+    "cost_saving_vs_approve_all": 0.4139209568608616,
+    "alert_rate": 0.0500021511853031,
+    "stepup_rate": 0.03999483715527256,
+    "decline_rate": 0.010007314030030547
+  },
+  "by_history": {
+    "5+": {
+      "n": 39207,
+      "fraud_rate": 0.04453286402938251,
+      "pr_auc": 0.6544468001017066,
+      "recall_at_fpr": 0.5807560137457045,
+      "amount_recall_at_fpr": 0.508520794186519,
+      "brier": 0.028848501362395796,
+      "roc_auc": 0.9259718996645401
+    },
+    "0": {
+      "n": 35674,
+      "fraud_rate": 0.03447889219039076,
+      "pr_auc": 0.5683592571980869,
+      "recall_at_fpr": 0.4983739837398374,
+      "amount_recall_at_fpr": 0.3457286777780678,
+      "brier": 0.021814200146019844,
+      "roc_auc": 0.8731013602378505
+    },
+    "1-4": {
+      "n": 41334,
+      "fraud_rate": 0.03851550781439009,
+      "pr_auc": 0.5573557797774414,
+      "recall_at_fpr": 0.45163316582914576,
+      "amount_recall_at_fpr": 0.3244131869326644,
+      "brier": 0.027693203013057662,
+      "roc_auc": 0.9024019467019563
+    }
+  },
+  "pr_auc_ci95": {
+    "low": 0.5829851469592453,
+    "high": 0.6117990376169523
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  },
+  "train_pr_auc": 1.0,
+  "best_iteration": 2419,
+  "dropped": [
+    "uid_n_1h",
+    "uid_amt_1h",
+    "uid_n_24h",
+    "uid_amt_24h",
+    "uid_n_7d",
+    "uid_amt_7d",
+    "uid_secs_since_prev",
+    "uid_n_prior",
+    "uid_amt_ratio_to_mean",
+    "device_n_users_before"
+  ]
+}

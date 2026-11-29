@@ -1,0 +1,79 @@
+{
+  "exp_id": "exp-07_gap14",
+  "date": "2026-11-23",
+  "description": "exp-05 params, label gap 14 days (train 1-91)",
+  "split": "valid",
+  "metrics": {
+    "n": 116215,
+    "fraud_rate": 0.039306457858279915,
+    "pr_auc": 0.5923300047830148,
+    "recall_at_fpr": 0.51138353765324,
+    "amount_recall_at_fpr": 0.3909620670122493,
+    "brier": 0.026304860162248842,
+    "roc_auc": 0.9011116425758776
+  },
+  "cost": {
+    "total_cost": 515757.71379,
+    "cost_per_tx": 4.437961655466162,
+    "approve_all_cost": 866771.3700000001,
+    "cost_saving_vs_approve_all": 0.4049668324993245,
+    "alert_rate": 0.0500021511853031,
+    "stepup_rate": 0.03999483715527256,
+    "decline_rate": 0.010007314030030547
+  },
+  "by_history": {
+    "0": {
+      "n": 35674,
+      "fraud_rate": 0.03447889219039076,
+      "pr_auc": 0.5654722304574177,
+      "recall_at_fpr": 0.5048780487804878,
+      "amount_recall_at_fpr": 0.3475343032375263,
+      "brier": 0.021809486577768565,
+      "roc_auc": 0.8687060792916604
+    },
+    "5+": {
+      "n": 39207,
+      "fraud_rate": 0.04453286402938251,
+      "pr_auc": 0.6436980276650429,
+      "recall_at_fpr": 0.5572737686139748,
+      "amount_recall_at_fpr": 0.45948183971347456,
+      "brier": 0.029008147350975132,
+      "roc_auc": 0.9250168017426171
+    },
+    "1-4": {
+      "n": 41334,
+      "fraud_rate": 0.03851550781439009,
+      "pr_auc": 0.5602016941733496,
+      "recall_at_fpr": 0.4648241206030151,
+      "amount_recall_at_fpr": 0.3696721095210536,
+      "brier": 0.027620488372544424,
+      "roc_auc": 0.9006661275528667
+    }
+  },
+  "pr_auc_ci95": {
+    "low": 0.5769628714733667,
+    "high": 0.6047272432995952
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  },
+  "by_week": {
+    "0": 0.6185951284420976,
+    "1": 0.6302547507543504,
+    "2": 0.6654108453353539,
+    "3": 0.5365657156368916,
+    "4": 0.5231124511616088,
+    "5": 0.47757587440075727
+  },
+  "train_end_day": 91,
+  "n_train": 319934,
+  "n_trees": 2138
+}

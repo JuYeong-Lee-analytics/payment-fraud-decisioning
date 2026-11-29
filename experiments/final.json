@@ -1,0 +1,145 @@
+{
+  "exp_id": "final",
+  "date": "2026-11-29",
+  "description": "TEST. exp-05 params, train 1-117, Platt 118-131, expected-cost decision",
+  "split": "test",
+  "metrics": {
+    "n": 105693,
+    "fraud_rate": 0.03416498727446472,
+    "pr_auc": 0.5707115876240814,
+    "recall_at_fpr": 0.5067848241484353,
+    "amount_recall_at_fpr": 0.4132767442244574,
+    "brier": 0.020572613012847917,
+    "roc_auc": 0.902843490849508
+  },
+  "cost": {
+    "total_cost": 272572.87305000005,
+    "cost_per_tx": 2.578911309642077,
+    "approve_all_cost": 611917.254,
+    "cost_saving_vs_approve_all": 0.5545592622724116,
+    "alert_rate": 0.12198537273045519,
+    "stepup_rate": 0.10070676392949392,
+    "decline_rate": 0.021278608800961274
+  },
+  "by_history": {
+    "5+": {
+      "n": 37934,
+      "fraud_rate": 0.03287288448357674,
+      "pr_auc": 0.5916717962316685,
+      "recall_at_fpr": 0.5332798716920609,
+      "amount_recall_at_fpr": 0.4756512683537374,
+      "brier": 0.019588425215043576,
+      "roc_auc": 0.9326344193163656
+    },
+    "1-4": {
+      "n": 36286,
+      "fraud_rate": 0.037369784489885906,
+      "pr_auc": 0.5244956449750666,
+      "recall_at_fpr": 0.4387905604719764,
+      "amount_recall_at_fpr": 0.3442400361412155,
+      "brier": 0.024074268817759755,
+      "roc_auc": 0.8792395579190407
+    },
+    "0": {
+      "n": 31473,
+      "fraud_rate": 0.032027452101801544,
+      "pr_auc": 0.6062136690344162,
+      "recall_at_fpr": 0.5634920634920635,
+      "amount_recall_at_fpr": 0.45844840989352476,
+      "brier": 0.01772169627103362,
+      "roc_auc": 0.8942797680919295
+    }
+  },
+  "pr_auc_ci95": {
+    "low": 0.553383788280312,
+    "high": 0.5852106121086033
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  },
+  "policies": {
+    "approve_all": {
+      "total_cost": 611917.254,
+      "cost_per_tx": 5.789572194941954,
+      "approve_all_cost": 611917.254,
+      "cost_saving_vs_approve_all": 0.0,
+      "alert_rate": 0.0,
+      "stepup_rate": 0.0,
+      "decline_rate": 0.0
+    },
+    "placeholder_bands": {
+      "total_cost": 348471.89413,
+      "cost_per_tx": 3.297019614638623,
+      "approve_all_cost": 611917.254,
+      "cost_saving_vs_approve_all": 0.43052448374008423,
+      "alert_rate": 0.050003311477581296,
+      "stepup_rate": 0.04000264918206504,
+      "decline_rate": 0.01000066229551626
+    },
+    "two_thresholds": {
+      "total_cost": 291951.04602,
+      "cost_per_tx": 2.7622552678039227,
+      "approve_all_cost": 611917.254,
+      "cost_saving_vs_approve_all": 0.522891299254,
+      "alert_rate": 0.14587531813838192,
+      "stepup_rate": 0.10690395768877788,
+      "decline_rate": 0.038971360449604045,
+      "t_stepup": 0.02878660416075666,
+      "t_decline": 0.12740955307826407
+    },
+    "expected_cost": {
+      "total_cost": 272572.87305000005,
+      "cost_per_tx": 2.578911309642077,
+      "approve_all_cost": 611917.254,
+      "cost_saving_vs_approve_all": 0.5545592622724116,
+      "alert_rate": 0.12198537273045519,
+      "stepup_rate": 0.10070676392949392,
+      "decline_rate": 0.021278608800961274
+    }
+  },
+  "by_user_seen": {
+    "new": {
+      "n": 69311,
+      "fraud_rate": 0.04309561252903579,
+      "pr_auc": 0.5537036316210848,
+      "recall_at_fpr": 0.460328088382993,
+      "amount_recall_at_fpr": 0.35183848715478017,
+      "brier": 0.026568588547974604,
+      "roc_auc": 0.8805163125004202
+    },
+    "seen_no_fraud": {
+      "n": 35132,
+      "fraud_rate": 0.0014232039166571786,
+      "pr_auc": 0.04816808466511238,
+      "recall_at_fpr": 0.14,
+      "amount_recall_at_fpr": 0.289894796787345,
+      "brier": 0.00170612057435499,
+      "roc_auc": 0.6638640898466449
+    },
+    "seen_fraud": {
+      "n": 1250,
+      "fraud_rate": 0.4592,
+      "pr_auc": 0.912004348649854,
+      "recall_at_fpr": 0.36585365853658536,
+      "amount_recall_at_fpr": 0.30346234710098574,
+      "brier": 0.21835705464002222,
+      "roc_auc": 0.9185952415314516
+    }
+  },
+  "train_end_day": 117,
+  "calib_days": [
+    118,
+    131
+  ],
+  "n_trees": 2138,
+  "n_train": 404122,
+  "n_calib": 43873
+}

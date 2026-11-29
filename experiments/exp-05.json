@@ -1,0 +1,78 @@
+{
+  "exp_id": "exp-05",
+  "date": "2026-11-23",
+  "description": "LightGBM tuned (Optuna 30 trials), exp-03b features",
+  "split": "valid",
+  "metrics": {
+    "n": 116215,
+    "fraud_rate": 0.039306457858279915,
+    "pr_auc": 0.5983065845223504,
+    "recall_at_fpr": 0.5089754816112084,
+    "amount_recall_at_fpr": 0.3946991852853538,
+    "brier": 0.02609371929751731,
+    "roc_auc": 0.9045214446922145
+  },
+  "cost": {
+    "total_cost": 510712.51619999995,
+    "cost_per_tx": 4.394549035838747,
+    "approve_all_cost": 866771.37,
+    "cost_saving_vs_approve_all": 0.41078751112879974,
+    "alert_rate": 0.0500021511853031,
+    "stepup_rate": 0.03999483715527256,
+    "decline_rate": 0.010007314030030547
+  },
+  "by_history": {
+    "1-4": {
+      "n": 41334,
+      "fraud_rate": 0.03851550781439009,
+      "pr_auc": 0.5555326261731358,
+      "recall_at_fpr": 0.4484924623115578,
+      "amount_recall_at_fpr": 0.3345485087606474,
+      "brier": 0.02753237175189686,
+      "roc_auc": 0.9019162448294009
+    },
+    "0": {
+      "n": 35674,
+      "fraud_rate": 0.03447889219039076,
+      "pr_auc": 0.5723844116577573,
+      "recall_at_fpr": 0.5032520325203252,
+      "amount_recall_at_fpr": 0.3450930545220429,
+      "brier": 0.0217102614457646,
+      "roc_auc": 0.8727795228829074
+    },
+    "5+": {
+      "n": 39207,
+      "fraud_rate": 0.04453286402938251,
+      "pr_auc": 0.6581327657863913,
+      "recall_at_fpr": 0.5738831615120275,
+      "amount_recall_at_fpr": 0.5304635668851118,
+      "brier": 0.028565477270687967,
+      "roc_auc": 0.9291262454762804
+    }
+  },
+  "pr_auc_ci95": {
+    "low": 0.5865014806659153,
+    "high": 0.6128916984848749
+  },
+  "config": {
+    "cost": {
+      "chargeback_fee": 20,
+      "margin_rate": 0.1,
+      "churn_cost": 10,
+      "stepup_friction_cost": 1,
+      "stepup_fraud_stop_rate": 0.7,
+      "stepup_legit_abandon_rate": 0.1
+    },
+    "fpr_target": 0.01
+  },
+  "train_pr_auc": 1.0,
+  "best_params": {
+    "class_weight": "sqrt",
+    "num_leaves": 173,
+    "min_child_samples": 107,
+    "feature_fraction": 0.8397027233853556,
+    "bagging_fraction": 0.9632986220848064,
+    "lambda_l2": 0.0013024581691136884
+  },
+  "best_iteration": 2138
+}
